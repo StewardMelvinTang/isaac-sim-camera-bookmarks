@@ -1,0 +1,45 @@
+# Contributing
+
+Camera Bookmarks is an Isaac Sim extension. Its runtime imports require Isaac
+Sim; installing the source as a standalone pip package is not part of the setup.
+
+## Local development
+
+1. Follow the installation instructions in [README.md](README.md), pointing
+   Isaac Sim at this checkout's `exts` directory.
+2. Edit files under `exts/steward.isaac.camera_bookmarks`.
+3. Disable and re-enable the extension after changing code. Restart Isaac Sim
+   if an imported module remains cached.
+4. Check the Isaac Sim console for extension errors.
+
+Keep the extension ID `steward.isaac.camera_bookmarks` and its persistent
+settings path stable unless a migration is included.
+
+## Validation
+
+Run a Python syntax check from the repository root using Python 3.10 or newer:
+
+```powershell
+python -m compileall -q exts
+```
+
+For interactive validation in Isaac Sim 5.1:
+
+- Enable the extension and reopen its panel from the Window menu.
+- Save a Perspective view, move the camera, and restore the bookmark.
+- Check that orbiting after restore retains the saved target.
+- Save and restore a USD Camera prim, including one under a transformed parent.
+- Check Update, Rename, and Delete, including duplicate names.
+- Remove a bookmarked Camera prim and confirm restore falls back to Perspective.
+- Restart Isaac Sim and confirm saved bookmarks persist.
+- Disable the extension and confirm its panel and menu entry are removed.
+
+The syntax check does not replace these Isaac Sim runtime checks.
+
+## Changes
+
+Describe the problem, the change, and the Isaac Sim version used for validation.
+For behavior changes, update the extension documentation and changelog. Keep
+machine-specific paths, local settings, and generated output out of commits.
+
+Contributions are provided under the repository's Apache-2.0 license.

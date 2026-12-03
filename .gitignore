@@ -1,0 +1,29 @@
+# Python caches and local environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Local editor, OS, and environment files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+.env
+.env.*
+!.env.example
+
+# Generated output
+build/
+dist/
+_build/
+*.egg-info/
+*.log
+
+# Kit portable/runtime data, when created locally
+_cache/
+_data/
+_logs/

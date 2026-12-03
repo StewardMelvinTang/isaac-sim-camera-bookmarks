@@ -1,0 +1,19 @@
+[package]
+version = "0.1.0"
+category = "Isaac Sim"
+title = "Camera Bookmarks"
+description = "Save and restore active viewport camera views."
+authors = ["Steward Melvin Tang"]
+license = "Apache-2.0"
+keywords = ["isaac sim", "camera", "viewport", "bookmark", "workflow"]
+readme = "docs/Overview.md"
+changelog = "docs/CHANGELOG.md"
+
+[dependencies]
+"omni.kit.menu.utils" = {}
+"omni.kit.viewport.utility" = {}
+"omni.ui" = {}
+"omni.usd" = {}
+
+[[python.module]]
+name = "steward.isaac.camera_bookmarks"
