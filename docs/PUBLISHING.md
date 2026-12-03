@@ -31,14 +31,29 @@ extension's `package.repository` metadata. No placeholder remote is included.
 
 | File | Use |
 | --- | --- |
-| [banner.png](assets/banner.png) | README header, 1600 x 520 |
+| [banner.png](assets/banner.png) | README header, 1600 x 640 |
 | [social-preview.png](assets/social-preview.png) | GitHub social preview, 1280 x 640 |
 | [icon.png](../exts/steward.isaac.camera_bookmarks/data/icon.png) | Extension Manager icon, 256 x 256 |
-| [preview.png](../exts/steward.isaac.camera_bookmarks/data/preview.png) | Extension Manager preview, 1280 x 416 |
+| [preview.png](../exts/steward.isaac.camera_bookmarks/data/preview.png) | Extension Manager preview, 1280 x 512 |
+| [camera-bookmarks-panel.png](assets/screenshots/camera-bookmarks-panel.png) | Real extension panel captured in Isaac Sim 5.1 |
 
-Editable SVG sources accompany the banner, social preview, and icon. The banner
-is labeled as a workflow illustration; it is not a screenshot of the extension.
-The artwork is original and included under the repository's Apache-2.0 license.
+The banner and social image use an actual screenshot of Camera Bookmarks
+running in Isaac Sim 5.1. The screenshot is cropped to the extension window;
+its controls, text, and bookmark rows have not been redrawn or generated.
+Editable SVG layouts reference the original PNG under `assets/screenshots/`.
+The original icon and layout artwork are covered by the repository's
+Apache-2.0 license; the screenshot depicts the Isaac Sim application interface.
+
+To render the layouts after editing their SVG sources, use Node.js and the
+optional `sharp` development package:
+
+```text
+npm install --no-save --package-lock=false sharp
+node tools/render_artwork.mjs
+```
+
+The renderer embeds the screenshot in memory and exports the PNG files. This
+artwork tooling is not required by the extension at runtime.
 
 To set the social image, open **Settings > General > Social preview**, choose
 **Edit**, and upload `docs/assets/social-preview.png`. It meets GitHub's
@@ -49,7 +64,8 @@ To set the social image, open **Settings > General > Social preview**, choose
 - Run `python tools/validate_package.py` and `python tools/build_release.py`.
 - Check the extension in Isaac Sim 5.1 using the workflow in
   [CONTRIBUTING.md](../CONTRIBUTING.md).
-- Add a real screenshot or short recording to the README when available.
+- The README includes a real panel screenshot. Add a short recording of the
+  save-and-restore workflow when available.
 - Check the README, extension metadata, changelog, and release version agree.
 - Confirm the package-check workflow passes after pushing to GitHub.
 

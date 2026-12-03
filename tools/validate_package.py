@@ -51,16 +51,22 @@ def validate() -> str:
 
     for path, expected in (
         (EXTENSION / "data" / "icon.png", (256, 256)),
-        (EXTENSION / "data" / "preview.png", (1280, 416)),
-        (ROOT / "docs" / "assets" / "banner.png", (1600, 520)),
+        (EXTENSION / "data" / "preview.png", (1280, 512)),
+        (ROOT / "docs" / "assets" / "banner.png", (1600, 640)),
         (ROOT / "docs" / "assets" / "social-preview.png", (1280, 640)),
+        (ROOT / "docs" / "assets" / "screenshots" / "camera-bookmarks-panel.png", (472, 520)),
     ):
         require(png_dimensions(path) == expected, f"Unexpected image dimensions: {path}")
     social_preview = ROOT / "docs" / "assets" / "social-preview.png"
     require(social_preview.stat().st_size < 1_000_000, "Social preview must be under 1 MB")
 
     for svg in [*EXTENSION.joinpath("data").glob("*.svg"), *ROOT.joinpath("docs", "assets").glob("*.svg")]:
-        require(ET.parse(svg).getroot().tag.endswith("svg"), f"Invalid SVG: {svg}")
+        tree = ET.parse(svg).getroot()
+        require(tree.tag.endswith("svg"), f"Invalid SVG: {svg}")
+        for image in tree.iter("{http://www.w3.org/2000/svg}image"):
+            source = image.get("href", "")
+            if source and not urlsplit(source).scheme:
+                require((svg.parent / source).is_file(), f"Missing screenshot reference: {source}")
 
     documents = [*ROOT.glob("*.md"), *ROOT.joinpath("docs").rglob("*.md"), *EXTENSION.joinpath("docs").glob("*.md")]
     for document in documents:

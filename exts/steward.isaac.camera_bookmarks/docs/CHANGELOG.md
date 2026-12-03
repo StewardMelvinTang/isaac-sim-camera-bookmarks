@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Use a real Isaac Sim panel screenshot in a simpler banner and social image.
 - Add original extension icon, Extension Manager preview, and repository artwork.
 - Expand the installation guide, controls reference, and bookmark behavior FAQ.
 - Add package validation, source ZIP tooling, and GitHub contribution templates.

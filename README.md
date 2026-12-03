@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="docs/assets/banner.png" alt="Camera Bookmarks for Isaac Sim — save named perspectives and return to them in one click. Workflow illustration." width="1600">
+  <img src="docs/assets/banner.png" alt="Camera Bookmarks for Isaac Sim, with a real screenshot of the extension panel." width="1600">
 </p>
 
 # Camera Bookmarks for Isaac Sim
 
-**Save the view. Stay in flow.** Name the viewpoints you use most and return to
-them in one click, even after restarting Isaac Sim.
+Save the viewpoints you use most and return to them in one click, even after
+restarting Isaac Sim.
 
 [![Isaac Sim 5.1](https://img.shields.io/badge/Isaac_Sim-5.1-76b900?style=flat-square)](#compatibility)
 [![Package version 0.1.0](https://img.shields.io/badge/version-0.1.0-197d78?style=flat-square)](exts/steward.isaac.camera_bookmarks/docs/CHANGELOG.md)
@@ -13,8 +13,6 @@ them in one click, even after restarting Isaac Sim.
 
 [Install](#install) · [First bookmark](#your-first-bookmark) ·
 [Controls](#controls) · [FAQ](#faq) · [Contribute](CONTRIBUTING.md)
-
-The banner is an illustration of the workflow, not a screenshot of Isaac Sim.
 
 ## Why Camera Bookmarks?
 
@@ -87,6 +85,15 @@ available in the same Kit settings profile.
 
 Close the panel whenever you need the space. Reopen it through
 **Window > Camera Bookmarks**.
+
+## Extension panel
+
+<p align="center">
+  <img src="docs/assets/screenshots/camera-bookmarks-panel.png" alt="Camera Bookmarks running in Isaac Sim 5.1, with three saved views and Restore, Update, Rename, and Delete controls." width="472">
+</p>
+
+The actual extension panel, captured in Isaac Sim 5.1. The banner uses the same
+screenshot; the controls have not been redrawn or generated.
 
 ## Controls
 

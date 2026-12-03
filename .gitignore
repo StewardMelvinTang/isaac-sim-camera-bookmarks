@@ -6,6 +6,7 @@ __pycache__/
 .ruff_cache/
 .venv/
 venv/
+node_modules/
 
 # Local editor, OS, and environment files
 .idea/

@@ -1,6 +1,6 @@
 # Camera Bookmarks
 
-Save the view. Stay in flow.
+Save and restore useful viewport views.
 
 Camera Bookmarks saves useful viewport perspectives so you can return to a
 scene overview, robot close-up, or picking area with one click. It targets
