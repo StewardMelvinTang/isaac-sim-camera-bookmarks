@@ -1,11 +1,13 @@
 # Publishing Camera Bookmarks
 
-The local repository has an initial commit, an Apache-2.0 license, and a complete
-extension package. Use this guide when connecting it to a new GitHub repository.
+The project repository is
+[StewardMelvinTang/isaac-sim-camera-bookmarks](https://github.com/StewardMelvinTang/isaac-sim-camera-bookmarks).
+It includes an Apache-2.0 license and a complete extension package. Use this
+guide for repository presentation and release preparation.
 
 ## Repository presentation
 
-Suggested repository name:
+Repository name:
 
 ```text
 isaac-sim-camera-bookmarks
@@ -23,9 +25,12 @@ Suggested topics:
 isaac-sim, omniverse, openusd, python, robotics, camera, viewport, extension
 ```
 
-Create an empty repository without a generated README or license, then connect
-this checkout to that repository. Use its actual URL for the Git remote and the
-extension's `package.repository` metadata. No placeholder remote is included.
+The extension's `package.repository` metadata points to the project repository.
+For a fresh checkout, clone it using:
+
+```shell
+git clone https://github.com/StewardMelvinTang/isaac-sim-camera-bookmarks.git
+```
 
 ## Artwork
 

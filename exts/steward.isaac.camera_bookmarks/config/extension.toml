@@ -5,6 +5,7 @@ title = "Camera Bookmarks"
 description = "Save named viewport perspectives and restore them in one click. Manage views from Perspective or USD Cameras, with bookmarks that persist across Isaac Sim sessions."
 authors = ["Steward Melvin Tang"]
 license = "Apache-2.0"
+repository = "https://github.com/StewardMelvinTang/isaac-sim-camera-bookmarks"
 keywords = ["isaac sim", "camera", "viewport", "bookmark", "workflow"]
 readme = "docs/Overview.md"
 changelog = "docs/CHANGELOG.md"

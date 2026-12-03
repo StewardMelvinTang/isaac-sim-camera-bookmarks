@@ -42,6 +42,10 @@ switch between them while you work.
 Clone this repository or download and extract its source ZIP. Keep the
 `exts` directory and its contents together.
 
+```shell
+git clone https://github.com/StewardMelvinTang/isaac-sim-camera-bookmarks.git
+```
+
 ### 2. Add it to Isaac Sim
 
 1. Open **Window > Extensions**.
@@ -54,7 +58,7 @@ Clone this repository or download and extract its source ZIP. Keep the
 Select this folder:
 
 ```text
-your-checkout/
+isaac-sim-camera-bookmarks/
 └── exts/                         ← add this search path
     └── steward.isaac.camera_bookmarks/
         ├── config/extension.toml
