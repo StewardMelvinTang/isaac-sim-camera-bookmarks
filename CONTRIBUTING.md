@@ -17,10 +17,10 @@ settings path stable unless a migration is included.
 
 ## Validation
 
-Run a Python syntax check from the repository root using Python 3.10 or newer:
+Run the package check from the repository root using Python 3.11 or newer:
 
 ```powershell
-python -m compileall -q exts
+python tools/validate_package.py
 ```
 
 For interactive validation in Isaac Sim 5.1:
@@ -34,7 +34,19 @@ For interactive validation in Isaac Sim 5.1:
 - Restart Isaac Sim and confirm saved bookmarks persist.
 - Disable the extension and confirm its panel and menu entry are removed.
 
-The syntax check does not replace these Isaac Sim runtime checks.
+The package check verifies syntax, extension metadata, image assets, and local
+documentation links. GitHub Actions runs the same check and builds the source
+ZIP. These checks do not replace the Isaac Sim runtime checks above.
+
+Build an installable source ZIP with:
+
+```powershell
+python tools/build_release.py
+```
+
+Generated archives go into the ignored `dist/` directory. See
+[the publishing guide](docs/PUBLISHING.md) for repository artwork and release
+preparation.
 
 ## Changes
 

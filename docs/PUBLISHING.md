@@ -1,0 +1,87 @@
+# Publishing Camera Bookmarks
+
+The local repository has an initial commit, an Apache-2.0 license, and a complete
+extension package. Use this guide when connecting it to a new GitHub repository.
+
+## Repository presentation
+
+Suggested repository name:
+
+```text
+isaac-sim-camera-bookmarks
+```
+
+Suggested GitHub About description:
+
+```text
+Save, name, and restore Isaac Sim viewport perspectives with persistent camera bookmarks.
+```
+
+Suggested topics:
+
+```text
+isaac-sim, omniverse, openusd, python, robotics, camera, viewport, extension
+```
+
+Create an empty repository without a generated README or license, then connect
+this checkout to that repository. Use its actual URL for the Git remote and the
+extension's `package.repository` metadata. No placeholder remote is included.
+
+## Artwork
+
+| File | Use |
+| --- | --- |
+| [banner.png](assets/banner.png) | README header, 1600 x 520 |
+| [social-preview.png](assets/social-preview.png) | GitHub social preview, 1280 x 640 |
+| [icon.png](../exts/steward.isaac.camera_bookmarks/data/icon.png) | Extension Manager icon, 256 x 256 |
+| [preview.png](../exts/steward.isaac.camera_bookmarks/data/preview.png) | Extension Manager preview, 1280 x 416 |
+
+Editable SVG sources accompany the banner, social preview, and icon. The banner
+is labeled as a workflow illustration; it is not a screenshot of the extension.
+The artwork is original and included under the repository's Apache-2.0 license.
+
+To set the social image, open **Settings > General > Social preview**, choose
+**Edit**, and upload `docs/assets/social-preview.png`. It meets GitHub's
+[recommended dimensions and file-size limit](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/customizing-your-repositorys-social-media-preview).
+
+## Before the first release
+
+- Run `python tools/validate_package.py` and `python tools/build_release.py`.
+- Check the extension in Isaac Sim 5.1 using the workflow in
+  [CONTRIBUTING.md](../CONTRIBUTING.md).
+- Add a real screenshot or short recording to the README when available.
+- Check the README, extension metadata, changelog, and release version agree.
+- Confirm the package-check workflow passes after pushing to GitHub.
+
+The GitHub Actions workflow checks source syntax and packaging. It does not run
+Isaac Sim or certify interactive camera behavior.
+
+## A useful 20-second demo
+
+1. Start on a warehouse overview with the Camera Bookmarks panel visible.
+2. Save the view as `Warehouse overview`.
+3. Move close to the robot and save `Gripper close-up`.
+4. Restore the two bookmarks so viewers see the benefit immediately.
+5. Finish with the project name and GitHub repository URL.
+
+Capture the real panel and viewport. If the video shows cross-session
+persistence, record an actual Isaac Sim restart rather than implying it from
+an uninterrupted take.
+
+## Draft release notes for 0.1.0
+
+Camera Bookmarks is a small workflow extension for saving and restoring useful
+Isaac Sim viewpoints.
+
+- Save named views from Perspective or USD Camera prims.
+- Restore camera position and orbit target with one click.
+- Update, rename, and delete bookmarks from a dockable panel.
+- Keep bookmarks across Isaac Sim sessions using local Kit settings.
+- Fall back to Perspective when a saved Camera prim is missing.
+
+Target: Isaac Sim 5.1 / Kit 107. Install by extracting the source archive and
+adding its `exts` directory to Extension Search Paths. See the README for details.
+
+After validation, tag the intended commit as `v0.1.0`, create the GitHub release,
+and attach `dist/camera-bookmarks-0.1.0.zip`. Building a ZIP locally does not
+publish a release or create a tag.

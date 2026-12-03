@@ -1,109 +1,199 @@
+<p align="center">
+  <img src="docs/assets/banner.png" alt="Camera Bookmarks for Isaac Sim — save named perspectives and return to them in one click. Workflow illustration." width="1600">
+</p>
+
 # Camera Bookmarks for Isaac Sim
 
-Save useful viewport perspectives and return to them with one click. Camera
-Bookmarks is a dockable Isaac Sim extension for managing views while building
-scenes, inspecting robots, and preparing demonstrations.
+**Save the view. Stay in flow.** Name the viewpoints you use most and return to
+them in one click, even after restarting Isaac Sim.
+
+[![Isaac Sim 5.1](https://img.shields.io/badge/Isaac_Sim-5.1-76b900?style=flat-square)](#compatibility)
+[![Package version 0.1.0](https://img.shields.io/badge/version-0.1.0-197d78?style=flat-square)](exts/steward.isaac.camera_bookmarks/docs/CHANGELOG.md)
+[![Apache-2.0 license](https://img.shields.io/badge/license-Apache--2.0-35536d?style=flat-square)](LICENSE)
+
+[Install](#install) · [First bookmark](#your-first-bookmark) ·
+[Controls](#controls) · [FAQ](#faq) · [Contribute](CONTRIBUTING.md)
+
+The banner is an illustration of the workflow, not a screenshot of Isaac Sim.
+
+## Why Camera Bookmarks?
+
+Scene setup often means revisiting the same views: a warehouse overview, the
+robot's wrist, a picking area, or a sensor mount. Save those viewpoints once and
+switch between them while you work.
+
+| Your task | How bookmarks help |
+| --- | --- |
+| Build a scene | Return to the same overview as you place robots and props. |
+| Inspect a robot | Keep useful views of joints, grippers, and sensors nearby. |
+| Record a demonstration | Revisit prepared viewpoints between takes. |
 
 ## Features
 
-- Save named views from the default Perspective camera or a USD Camera prim.
-- Restore the camera position and its look-at/orbit target.
-- Update, rename, and delete saved views.
-- Keep bookmarks across Isaac Sim sessions using persistent Kit settings.
-- Reopen the dockable panel through **Window > Camera Bookmarks**.
-- Fall back to Perspective when a saved Camera prim is no longer available.
-
-## Requirements
-
-The extension targets **Isaac Sim 5.1 / Kit 107** and uses the Python, USD, and
-`omni.ui` modules bundled with Isaac Sim. No separate pip installation is needed.
-Other Isaac Sim versions have not been verified for this repository setup.
+- **One-click restore** for named viewport perspectives.
+- **Perspective and USD Cameras** supported.
+- **Save, update, rename, and delete** from a dockable panel.
+- **Persistent bookmarks** stored in your local Kit settings.
+- **Orbit target capture** alongside the camera position.
+- **Perspective fallback** when a bookmarked Camera prim is missing.
 
 ## Install
 
-1. Clone or download this repository.
-2. Open Isaac Sim and select **Window > Extensions**.
-3. Open the Extension Manager settings and find **Extension Search Paths**.
-4. Add the absolute path to this repository's `exts` directory:
+### 1. Get the extension
 
-   ```text
-   <repository>/exts
-   ```
+Clone this repository or download and extract its source ZIP. Keep the
+`exts` directory and its contents together.
 
-5. Refresh the extension list and search for **Camera Bookmarks** or
-   `steward.isaac.camera_bookmarks`.
-6. Enable the extension. Enable **Autoload** if you want it to start with Isaac Sim.
+### 2. Add it to Isaac Sim
 
-The search path is the folder containing the extension package. Select `exts`,
-one level above `steward.isaac.camera_bookmarks`.
+1. Open **Window > Extensions**.
+2. Open the Extension Manager settings and find **Extension Search Paths**.
+3. Add the absolute path to this repository's **`exts`** directory.
+4. Refresh the extension list.
+5. Search for **Camera Bookmarks** or `steward.isaac.camera_bookmarks`.
+6. Enable it. Turn on **Autoload** if you want it to open at startup.
 
-If you previously installed another copy, disable it and replace its old search
-path with this repository's `exts` path. Keep one copy of this extension enabled.
-The extension ID and persistent settings key are unchanged, so existing saved
-bookmarks remain available.
+Select this folder:
 
-## Use
+```text
+your-checkout/
+└── exts/                         ← add this search path
+    └── steward.isaac.camera_bookmarks/
+        ├── config/extension.toml
+        ├── data/
+        ├── docs/
+        └── steward/
+```
 
-1. Open a scene and position the active viewport camera.
-2. Enter an optional bookmark name and select **Save Current View**.
-3. Move the viewport, then select **Restore** beside the saved bookmark.
-4. Select **Update** to replace a bookmark with the current view.
-5. To rename a bookmark, enter its new name in the top **Name** field and select
-   **Rename** on that bookmark's row.
-6. Select **Delete** to remove a bookmark.
+No separate pip installation is required.
 
-Reopen a closed panel through **Window > Camera Bookmarks**.
+<details>
+<summary>Already installed an earlier copy?</summary>
 
-## Saved data and behavior
+Disable the old copy and replace its extension search path with this checkout's
+`exts` directory, then restart Isaac Sim. Keep one copy enabled. The extension
+ID and saved-settings key have stayed the same, so existing bookmarks remain
+available in the same Kit settings profile.
 
-Bookmarks are stored in your local Kit settings under:
+</details>
+
+## Your first bookmark
+
+1. **Frame your view.** Open a scene and position the active viewport camera.
+2. **Save it.** Enter a name such as `Warehouse overview` and select
+   **Save Current View**.
+3. **Return to it.** Move somewhere else, then select **Restore** beside the
+   saved bookmark.
+
+Close the panel whenever you need the space. Reopen it through
+**Window > Camera Bookmarks**.
+
+## Controls
+
+| Control | What it does |
+| --- | --- |
+| **Save Current View** | Creates a bookmark from the active viewport. A name is generated if the Name field is empty. |
+| **Restore** | Activates the saved camera, when present, and restores its position and target. |
+| **Update** | Replaces that bookmark's view with the current view, keeping its name. |
+| **Rename** | Uses the text in the top **Name** field as the new name for that row. |
+| **Delete** | Removes that bookmark. |
+
+Bookmarks capture the **name, camera prim path, world position, and look-at/orbit
+target**. They do not capture lens settings such as focal length or aperture,
+or an independent camera roll angle.
+
+## Compatibility
+
+| Component | Target |
+| --- | --- |
+| Isaac Sim | 5.1 |
+| Omniverse Kit | 107 |
+| Runtime | Python, USD, and `omni.ui` bundled with Isaac Sim |
+| Extension ID | `steward.isaac.camera_bookmarks` |
+| Dependencies | Bundled Kit extensions; resolved by Extension Manager |
+
+Other Isaac Sim releases have not been verified for this package. The repository
+includes automatic syntax and packaging checks; interactive camera behavior
+still needs validation inside Isaac Sim.
+
+## FAQ
+
+<details>
+<summary>Where are my bookmarks saved?</summary>
+
+They are stored in persistent Kit settings:
 
 ```text
 /persistent/exts/steward.isaac.camera_bookmarks/bookmarks_json
 ```
 
-They are shared across scenes in that Kit settings profile and are not embedded
-in the USD scene or committed to this repository. The extension supports up to
-100 bookmarks, with names up to 80 characters long.
+They belong to your local settings profile, are shared across its scenes, and
+are not embedded in a USD file. They are not included when you share this
+repository. The current limits are 100 bookmarks and 80 characters per name.
 
-Restoring a bookmark activates its saved camera, when present, and restores its
-eye and target. Restoring a USD Camera prim authors that camera's transform in
-the current stage. If the Camera prim is missing, the view is restored on
-Perspective instead. Bookmarks store position and target; lens settings such as
-focal length and aperture are not captured.
+</details>
 
-## Troubleshooting
+<details>
+<summary>What happens if I delete a bookmarked Camera prim?</summary>
 
-- **Extension not listed:** confirm the search path ends in `exts` and that
-  `exts/steward.isaac.camera_bookmarks/config/extension.toml` exists, then refresh.
-- **No active viewport or stage:** open a scene and activate a viewport before
-  saving or restoring a view.
-- **An older copy loads:** remove the old extension search path, restart Isaac
-  Sim, and enable the package from this repository.
+Restore falls back to the default Perspective camera and applies the saved
+position and target there.
 
-## Repository layout
+</details>
 
-```text
-IsaacSim_CameraBookmark/
-  README.md
-  LICENSE
-  NOTICE
-  CONTRIBUTING.md
-  exts/
-    steward.isaac.camera_bookmarks/
-      config/extension.toml
-      docs/Overview.md
-      docs/CHANGELOG.md
-      steward/isaac/camera_bookmarks/
-        __init__.py
-        extension.py
+<details>
+<summary>Does restoring a bookmark edit my USD Camera?</summary>
+
+Yes. When the saved Camera prim exists, restoring its view authors that
+camera's transform in the current stage. Save your stage if you want those
+camera edits to persist with the scene.
+
+</details>
+
+<details>
+<summary>Why is the extension missing from Extension Manager?</summary>
+
+Check that the search path ends in `exts`, one level above
+`steward.isaac.camera_bookmarks`. Confirm that
+`config/extension.toml` exists inside the package, then refresh the list. If an
+older copy loads, replace the old search path and restart Isaac Sim.
+
+</details>
+
+<details>
+<summary>Why does Save or Restore report that there is no viewport?</summary>
+
+Open a USD stage and activate a viewport before using the camera controls.
+
+</details>
+
+## Development and contributions
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for setup and the Isaac Sim validation
+workflow. From the repository root, run the dependency-free package check:
+
+```powershell
+python tools/validate_package.py
 ```
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for local development and validation, and
-the [changelog](exts/steward.isaac.camera_bookmarks/docs/CHANGELOG.md) for release
-history.
+Build an installable source ZIP with:
 
-## License
+```powershell
+python tools/build_release.py
+```
 
-Copyright 2026 Steward Melvin Tang. Licensed under the
-[Apache License, Version 2.0](LICENSE).
+The archive is written to `dist/`. Python 3.11 or newer is required for these
+repository tools; users run the extension through Isaac Sim.
+
+Use the repository's **Issues** tab to report a bug or suggest an improvement.
+Bug reports are most useful with your Isaac Sim version, reproduction steps,
+and console output.
+
+See the [changelog](exts/steward.isaac.camera_bookmarks/docs/CHANGELOG.md),
+[extension overview](exts/steward.isaac.camera_bookmarks/docs/Overview.md), and
+[publishing guide](docs/PUBLISHING.md) for more detail.
+
+## License and author
+
+Created by **Steward Melvin Tang**. Code and original artwork are available under
+the [Apache License, Version 2.0](LICENSE). See [NOTICE](NOTICE) for attribution.

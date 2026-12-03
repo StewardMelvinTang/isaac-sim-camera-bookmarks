@@ -1,0 +1,62 @@
+name: Bug report
+description: Report an installation, camera, bookmark, or persistence problem.
+title: '[Bug] '
+body:
+  - type: input
+    id: isaac-version
+    attributes:
+      label: Isaac Sim version
+      placeholder: 'For example: Isaac Sim 5.1.0'
+    validations:
+      required: true
+  - type: dropdown
+    id: operating-system
+    attributes:
+      label: Operating system
+      options:
+        - Windows
+        - Linux
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: extension-version
+    attributes:
+      label: Extension version or commit
+      placeholder: 'For example: 0.1.0, or a Git commit hash'
+  - type: dropdown
+    id: camera
+    attributes:
+      label: Active camera
+      options:
+        - Perspective
+        - USD Camera prim
+        - Not applicable or unsure
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include which bookmark control you used and whether a fresh scene reproduces the issue.
+      placeholder: |
+        1. Open a scene...
+        2. Save a view...
+        3. Restore...
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant Isaac Sim console output
+      description: Remove personal paths or other private details before sharing.
+      render: text
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshot or short recording
+      description: Optional. A small example is often enough.

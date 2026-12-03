@@ -2,12 +2,14 @@
 version = "0.1.0"
 category = "Isaac Sim"
 title = "Camera Bookmarks"
-description = "Save and restore active viewport camera views."
+description = "Save named viewport perspectives and restore them in one click. Manage views from Perspective or USD Cameras, with bookmarks that persist across Isaac Sim sessions."
 authors = ["Steward Melvin Tang"]
 license = "Apache-2.0"
 keywords = ["isaac sim", "camera", "viewport", "bookmark", "workflow"]
 readme = "docs/Overview.md"
 changelog = "docs/CHANGELOG.md"
+icon = "data/icon.png"
+preview_image = "data/preview.png"
 
 [dependencies]
 "omni.kit.menu.utils" = {}

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+  <title id="title">Camera Bookmarks icon</title>
+  <desc id="desc">A white camera with a teal lens and a gold bookmark on a navy background.</desc>
+  <rect width="256" height="256" rx="56" fill="#0b1728"/>
+  <rect x="12" y="12" width="232" height="232" rx="46" fill="none" stroke="#263d53" stroke-width="2"/>
+  <path d="M52 90H81L94 65H148L161 90H194C203 90 210 97 210 106V190C210 199 203 206 194 206H52C43 206 36 199 36 190V106C36 97 43 90 52 90Z" fill="none" stroke="#f1f6fb" stroke-width="12" stroke-linejoin="round"/>
+  <circle cx="123" cy="147" r="36" fill="#143d49" stroke="#59ddc2" stroke-width="12"/>
+  <circle cx="123" cy="147" r="12" fill="#59ddc2"/>
+  <path d="M177 35H214V106L195.5 94L177 106Z" fill="#f5bd67" stroke="#0b1728" stroke-width="8" stroke-linejoin="round"/>
+</svg>

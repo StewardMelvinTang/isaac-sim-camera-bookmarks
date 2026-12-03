@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="520" viewBox="0 0 1600 520" role="img" aria-labelledby="title desc">
+  <title id="title">Camera Bookmarks for Isaac Sim</title>
+  <desc id="desc">Save the view. Stay in flow. An illustrated viewport and three named camera bookmarks accompany the Camera Bookmarks title. This is a workflow illustration, not an application screenshot.</desc>
+  <defs>
+    <linearGradient id="background" x2="1" y2="1"><stop stop-color="#0b1728"/><stop offset="1" stop-color="#102a38"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#59ddc2" stop-opacity=".13"/><stop offset="1" stop-color="#59ddc2" stop-opacity="0"/></radialGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#7193a2" opacity=".13"/></pattern>
+  </defs>
+  <rect width="1600" height="520" rx="24" fill="url(#background)"/>
+  <rect width="1600" height="520" rx="24" fill="url(#dots)"/>
+  <ellipse cx="1190" cy="250" rx="550" ry="340" fill="url(#glow)"/>
+  <path d="M0 518H1600" stroke="#59ddc2" stroke-width="4"/>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <g transform="translate(70 48)">
+      <rect width="52" height="52" rx="13" fill="#172d3f" stroke="#355064"/>
+      <path d="M10 21H18L22 14H32L36 21H41V40H10Z" fill="none" stroke="#f1f6fb" stroke-width="2.8" stroke-linejoin="round"/>
+      <circle cx="25" cy="30" r="7" fill="none" stroke="#59ddc2" stroke-width="2.8"/>
+      <path d="M37 7H46V24L41.5 21L37 24Z" fill="#f5bd67"/>
+    </g>
+    <text x="140" y="81" fill="#91aabc" font-size="16" font-weight="600" letter-spacing="2.4">ISAAC SIM / VIEWPORT TOOLS</text>
+    <text x="68" y="204" fill="#f1f6fb" font-size="70" font-weight="700" letter-spacing="-2.8">Camera Bookmarks</text>
+    <text x="71" y="263" fill="#59ddc2" font-size="32" font-weight="500">Save the view. Stay in flow.</text>
+    <text x="72" y="323" fill="#b5c5d2" font-size="22">Name your best perspectives.</text>
+    <text x="72" y="355" fill="#b5c5d2" font-size="22">Return to them in one click.</text>
+    <g font-size="15" font-weight="500">
+      <rect x="72" y="414" width="218" height="38" rx="19" fill="#172e3d" stroke="#304b5d"/>
+      <text x="91" y="439" fill="#d6e3eb">Perspective + USD Cameras</text>
+      <rect x="302" y="414" width="181" height="38" rx="19" fill="#172e3d" stroke="#304b5d"/>
+      <text x="321" y="439" fill="#d6e3eb">Persistent bookmarks</text>
+      <text x="72" y="487" fill="#8ba6b6" font-size="13">AN OPEN-SOURCE EXTENSION BY STEWARD MELVIN TANG</text>
+    </g>
+    <g transform="translate(956 57)">
+      <rect width="572" height="404" rx="20" fill="#0a1523" stroke="#385265" stroke-width="1.5"/>
+      <path d="M0 48H572" stroke="#263e50"/>
+      <circle cx="24" cy="25" r="4" fill="#59ddc2"/>
+      <text x="38" y="30" fill="#d0dfe9" font-size="14">YOUR VIEWS, WITHIN REACH</text>
+      <text x="546" y="30" fill="#839baa" font-size="11" text-anchor="end">WORKFLOW ILLUSTRATION</text>
+      <g transform="translate(22 69)">
+        <rect width="528" height="154" rx="10" fill="#102737"/>
+        <g stroke="#355063" fill="none" stroke-width="1">
+          <path d="M0 145L264 20L528 145M0 112L264 20L528 112M0 80L264 20L528 80M0 50L264 20L528 50"/>
+          <path d="M40 154L264 20M116 154L264 20M190 154L264 20M264 154V20M338 154L264 20M412 154L264 20M488 154L264 20"/>
+        </g>
+        <path d="M228 92L264 73L300 92L264 112Z" fill="#225666" stroke="#59ddc2" stroke-width="2"/>
+        <path d="M228 92V125L264 146L300 125V92M264 112V146" fill="#153c4c" stroke="#59ddc2" stroke-width="2"/>
+        <path d="M105 90C150 40 350 25 418 81" fill="none" stroke="#f5bd67" stroke-width="2" stroke-dasharray="5 6"/>
+        <circle cx="105" cy="90" r="7" fill="#f5bd67"/>
+        <circle cx="418" cy="81" r="7" fill="#f5bd67"/>
+        <circle cx="263" cy="42" r="7" fill="#59ddc2"/>
+        <rect x="12" y="11" width="100" height="25" rx="5" fill="#0a1523"/>
+        <text x="23" y="28" fill="#b1c8d5" font-size="12">Perspective</text>
+      </g>
+      <g font-size="15">
+        <rect x="22" y="238" width="528" height="43" rx="8" fill="#13363e" stroke="#3d9a8b"/>
+        <text x="38" y="265" fill="#59ddc2">01</text><text x="75" y="265" fill="#f1f6fb">Warehouse overview</text>
+        <text x="531" y="265" text-anchor="end" fill="#59ddc2">Restore</text>
+        <rect x="22" y="290" width="528" height="43" rx="8" fill="#132636"/>
+        <text x="38" y="317" fill="#849eaf">02</text><text x="75" y="317" fill="#c1d2df">Robot close-up</text>
+        <text x="531" y="317" text-anchor="end" fill="#91acbc">Restore</text>
+        <rect x="22" y="342" width="528" height="43" rx="8" fill="#132636"/>
+        <text x="38" y="369" fill="#849eaf">03</text><text x="75" y="369" fill="#c1d2df">Pick-and-place zone</text>
+        <text x="531" y="369" text-anchor="end" fill="#91acbc">Restore</text>
+      </g>
+    </g>
+  </g>
+</svg>
