@@ -37,7 +37,9 @@ git clone https://github.com/StewardMelvinTang/isaac-sim-camera-bookmarks.git
 | File | Use |
 | --- | --- |
 | [banner.png](assets/banner.png) | README header, 1600 x 640 |
-| [banner.psd](assets/banner.psd) | Editable Photoshop / Photopea document, 1600 x 640 |
+| [banner.psd](assets/banner.psd) | Layered Photoshop / Photopea document, 1600 x 640 |
+| [banner.svg](assets/banner.svg) | Editable text and vector source |
+| [banner-standalone.svg](assets/banner-standalone.svg) | Portable SVG with embedded images |
 | [social-preview.png](assets/social-preview.png) | GitHub social preview, 1280 x 640 |
 | [icon.png](../exts/steward.isaac.camera_bookmarks/data/icon.png) | Extension Manager icon, 256 x 256 |
 | [preview.png](../exts/steward.isaac.camera_bookmarks/data/preview.png) | Extension Manager preview, 1280 x 512 |
@@ -47,8 +49,12 @@ The banner and social image use an actual screenshot of Camera Bookmarks
 running in Isaac Sim 5.1. The screenshot is cropped to the extension window;
 its controls, text, and bookmark rows have not been redrawn or generated.
 Editable SVG layouts reference the original PNG under `assets/screenshots/`.
-The original icon and layout artwork are covered by the repository's
-Apache-2.0 license; the screenshot depicts the Isaac Sim application interface.
+The paper lettering, tape, texture, and doodles are constructed in SVG. The
+blurred warehouse background was AI-generated; the application screenshot was
+not generated or redrawn. The original extension icon and layout artwork are
+covered by the repository's Apache-2.0 license. The Isaac Sim app icon remains
+third-party NVIDIA material, and the screenshot depicts the Isaac Sim interface.
+See [artwork sources and attribution](assets/ARTWORK.md).
 
 To render the layouts after editing their SVG sources, use Node.js and the
 optional `sharp` development package:
@@ -58,27 +64,29 @@ npm install --no-save --package-lock=false sharp
 node tools/render_artwork.mjs
 ```
 
-The renderer embeds the screenshot in memory and exports the PNG files. This
-artwork tooling is not required by the extension at runtime.
+The renderer embeds the source images in memory and exports the PNG files.
+The social preview fits the banner without cropping. This artwork tooling is
+not required by the extension at runtime.
 
 ### Editing in Photopea or Photoshop
 
-Open `docs/assets/banner.psd`. It contains nine editable text layers, the
-unaltered extension screenshot on its own image layer, separate border and
-divider layers, and the background. The document is 1600 x 640 pixels.
+Open `docs/assets/banner.psd`. It contains 17 named pixel layers, including the
+unaltered extension screenshot, paper, texture overlay, lettering, tape, and
+background. The document is 1600 x 640 pixels. The stylized lettering is
+rasterized in the PSD to preserve its exact appearance; editable text remains
+in `docs/assets/banner.svg` and `banner-standalone.svg`.
 
-The typefaces are Segoe UI and Segoe UI Semibold. If Photopea reports a missing
-font when editing text, open your local `segoeui.ttf` and `seguisb.ttf` font files
-through **File > Open**, then return to the banner. See
-[Photopea's font-loading instructions](https://www.photopea.com/learn/text-style).
+The SVG typefaces are Cooper Black and Segoe UI. Use licensed local copies if
+editing the SVG's text. The PNG and layered PSD display without loading fonts.
 Font files are not redistributed with this repository.
 
 To rebuild the PSD from the current SVG and screenshot, install the optional
-`sharp` and `ag-psd` development packages and run:
+`sharp`, `xml-js`, and `ag-psd` development packages and run:
 
 ```text
-npm install --no-save --package-lock=false sharp ag-psd
+npm install --no-save --package-lock=false sharp xml-js ag-psd
 node tools/build_psd.mjs
+node tools/render_artwork.mjs
 ```
 
 To set the social image, open **Settings > General > Social preview**, choose

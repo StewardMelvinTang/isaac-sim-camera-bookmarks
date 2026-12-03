@@ -2,3 +2,9 @@ Camera Bookmarks for Isaac Sim
 Copyright 2026 Steward Melvin Tang
 
 Licensed under the Apache License, Version 2.0.
+
+The banner includes the Isaac Sim app icon from NVIDIA's Isaac Sim
+distribution to identify compatibility. The icon and NVIDIA/Isaac Sim
+trademarks are third-party material, not original artwork licensed by
+this project under Apache-2.0. No NVIDIA endorsement is implied.
+See docs/assets/ARTWORK.md for source and attribution details.

@@ -24,12 +24,13 @@ async function inlineScreenshots(svgPath) {
 }
 
 const banner = await inlineScreenshots(path.join(root, 'docs/assets/banner.svg'));
+// The social layout embeds the current banner PNG, so render it first.
+await sharp(banner).png().toFile(path.join(root, 'docs/assets/banner.png'));
 const social = await inlineScreenshots(path.join(root, 'docs/assets/social-preview.svg'));
 
 await Promise.all([
-  sharp(banner).png().toFile(path.join(root, 'docs/assets/banner.png')),
   sharp(banner).resize(1280, 512).png().toFile(path.join(root, 'exts/steward.isaac.camera_bookmarks/data/preview.png')),
   sharp(social).png().toFile(path.join(root, 'docs/assets/social-preview.png')),
 ]);
 
-console.log('Rendered banner, Extension Manager preview, and social image using the real panel screenshot.');
+console.log('Rendered the approved paper banner, Extension Manager preview, and fitted social image.');

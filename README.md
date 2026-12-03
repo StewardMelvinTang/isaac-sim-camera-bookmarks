@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/banner.png" alt="Camera Bookmarks for Isaac Sim, with a real screenshot of the extension panel." width="1600">
+  <img src="docs/assets/banner.png" alt="Camera Bookmarks for Isaac Sim: bookmark and restore Perspective and USD camera views for quick access. Paper-style banner with the real extension panel." width="1600">
 </p>
 
 # Camera Bookmarks for Isaac Sim
@@ -98,6 +98,11 @@ Close the panel whenever you need the space. Reopen it through
 
 The actual extension panel, captured in Isaac Sim 5.1. The banner uses the same
 screenshot; the controls have not been redrawn or generated.
+
+The banner's paper lettering and decorative elements are built in SVG; its
+blurred warehouse background is AI-generated. The screenshot itself is real.
+See [artwork sources and attribution](docs/assets/ARTWORK.md) for the layered
+PSD, editable SVG, and Isaac Sim icon provenance.
 
 ## Controls
 
@@ -208,3 +213,5 @@ See the [changelog](exts/steward.isaac.camera_bookmarks/docs/CHANGELOG.md),
 
 Created by **Steward Melvin Tang**. Code and original artwork are available under
 the [Apache License, Version 2.0](LICENSE). See [NOTICE](NOTICE) for attribution.
+The third-party Isaac Sim app icon and trademarks are excluded from this
+project's original-artwork license; see [artwork attribution](docs/assets/ARTWORK.md).

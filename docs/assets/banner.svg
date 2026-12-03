@@ -1,19 +1,110 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="640" viewBox="0 0 1600 640" role="img" aria-labelledby="title desc">
-  <title id="title">Camera Bookmarks for Isaac Sim</title>
-  <desc id="desc">Camera Bookmarks: save and restore your viewport views. The right side shows an actual, unretouched screenshot of the extension running in Isaac Sim 5.1.</desc>
-  <rect width="1600" height="640" fill="#f3f3ef"/>
-  <g font-family="Segoe UI, Arial, sans-serif">
-    <text x="80" y="96" fill="#64645f" font-size="20">Isaac Sim extension</text>
-    <text x="76" y="225" fill="#242522" font-size="82" font-weight="600" letter-spacing="-2.5">Camera</text>
-    <text x="76" y="318" fill="#242522" font-size="82" font-weight="600" letter-spacing="-2.5">Bookmarks</text>
-    <text x="80" y="390" fill="#52534e" font-size="27">Save and restore your viewport views.</text>
-    <text x="80" y="469" fill="#676862" font-size="20">Perspective and USD cameras.</text>
-    <text x="80" y="501" fill="#676862" font-size="20">Your bookmarks, across sessions.</text>
-    <path d="M80 546H728" stroke="#d2d3cc"/>
-    <text x="80" y="583" fill="#6a6b65" font-size="16">Steward Melvin Tang</text>
-    <text x="728" y="583" text-anchor="end" fill="#6a6b65" font-size="16">Apache-2.0</text>
-    <text x="1244" y="611" text-anchor="middle" fill="#73746e" font-size="14">Actual extension panel · Isaac Sim 5.1</text>
+  <title id="title">Camera Bookmarks — bookmark and restore camera views</title>
+  <desc id="desc">Paper collage with the installed Isaac Sim app icon, slightly translucent textured paper, playful lettering, and the real extension screenshot. No new generated imagery.</desc>
+  <defs>
+    <path id="paper-edge" d="M48 52L955 41L965 555L943 562L931 557L911 569L891 561L873 571L848 565L825 574L800 566L774 575L752 567L728 577L701 569L677 576L652 569L624 577L600 569L574 578L550 569L524 576L499 568L471 578L448 568L424 576L397 569L371 576L345 569L319 576L294 567L268 575L242 567L218 575L191 567L165 575L138 566L113 573L87 564L60 568Z"/>
+    <clipPath id="paper-clip"><use href="#paper-edge"/></clipPath>
+    <mask id="shadow-cutout" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="640">
+      <rect width="1600" height="640" fill="#fff"/>
+      <use href="#paper-edge" fill="#000"/>
+    </mask>
+    <filter id="paper-grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" seed="17" stitchTiles="stitch"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.36  0 0 0 0 0.29  0 0 0 0 0.17  0.3 0.3 0.3 0 -0.25"/>
+    </filter>
+    <pattern id="paper-fibers" width="229" height="173" patternUnits="userSpaceOnUse">
+      <g fill="none" stroke="#796344" stroke-width="0.55" stroke-linecap="round" opacity="0.19">
+        <path d="M14 24q3 1 6-1M98 43q1 3 4 4M187 118q5-1 9 1M42 142l5 1M157 66l2-2M214 155q-2 3-5 3"/>
+      </g>
+      <g fill="#a38659" opacity="0.15"><circle cx="62" cy="71" r="0.7"/><circle cx="171" cy="34" r="0.55"/><circle cx="122" cy="150" r="0.6"/></g>
+    </pattern>
+  </defs>
+  <g id="layer-background" data-name="01 · Existing blurred warehouse background">
+    <image href="warehouse-background.png" x="0" y="0" width="1600" height="640" preserveAspectRatio="xMidYMid slice"/>
   </g>
-  <rect x="1007.5" y="59.5" width="473" height="521" fill="none" stroke="#d2d3cc"/>
-  <image x="1008" y="60" width="472" height="520" href="screenshots/camera-bookmarks-panel.png"/>
+  <g id="layer-wash" data-name="02 · Warm background wash">
+    <rect width="1600" height="640" fill="#f6eedb" opacity="0.2"/>
+  </g>
+  <g id="layer-paper-shadow" data-name="03 · Paper edge shadow">
+    <use href="#paper-edge" transform="translate(12 12)" fill="#253d38" opacity="0.17" mask="url(#shadow-cutout)"/>
+  </g>
+  <g id="layer-main-paper" data-name="04 · Cream paper — 89 percent opacity">
+    <use href="#paper-edge" fill="#fff4d7" fill-opacity="0.89" stroke="#e7d9bd" stroke-width="1.2"/>
+  </g>
+  <g id="layer-paper-texture" data-name="05 · Paper grain and fibers — separate overlay">
+    <g clip-path="url(#paper-clip)">
+      <rect x="48" y="41" width="920" height="540" filter="url(#paper-grain)" opacity="0.32"/>
+      <rect x="48" y="41" width="920" height="540" fill="url(#paper-fibers)"/>
+    </g>
+  </g>
+  <g id="layer-label" data-name="06 · Isaac Sim extension label">
+    <g transform="rotate(-3 284 105)">
+      <rect x="155" y="80" width="268" height="44" rx="5" fill="#263f38"/>
+      <text x="289" y="110" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="700" letter-spacing="2" fill="#fff9e9">ISAAC SIM EXTENSION</text>
+    </g>
+  </g>
+  <g id="layer-isaac-icon" data-name="07 · Isaac Sim app icon — NVIDIA asset">
+    <image x="94" y="78" width="52" height="52" href="isaac-sim-app-icon.png"/>
+  </g>
+  <g id="layer-title-depth" data-name="08 · Lettering offset shadow">
+    <g font-family="Cooper Black, Georgia, serif" font-weight="900" stroke="#263f38" stroke-width="9" stroke-linejoin="round" paint-order="stroke fill" fill="#263f38">
+      <text x="99" y="254" font-size="127" letter-spacing="-2" transform="rotate(-2 99 254)">Camera</text>
+      <text x="94" y="371" font-size="120" letter-spacing="-3" transform="rotate(-2 94 371)">Bookmarks</text>
+    </g>
+  </g>
+  <g id="layer-title" data-name="09 · Playful Cooper Black lettering">
+    <g font-family="Cooper Black, Georgia, serif" font-weight="900" stroke="#263f38" stroke-width="4" stroke-linejoin="round" paint-order="stroke fill">
+      <text x="91" y="246" font-size="127" letter-spacing="-2" fill="#e9bc4b" transform="rotate(-2 91 246)">Camera</text>
+      <text x="86" y="363" font-size="120" letter-spacing="-3" fill="#b9d9cd" transform="rotate(-2 86 363)">Bookmarks</text>
+    </g>
+  </g>
+  <g id="layer-doodles" data-name="10 · Hand-drawn camera and bookmark">
+    <g transform="translate(745 98) rotate(9 65 45)" stroke="#263f38" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 28L34 27L43 12L78 13L87 28L119 27L121 89L9 90Z" fill="#fffdf7"/>
+      <path d="M15 33L113 32M16 82L114 81" fill="none" opacity="0.45" stroke-width="1.5"/>
+      <circle cx="65" cy="58" r="22" fill="#b9d9cd"/>
+      <circle cx="65" cy="58" r="13" fill="#263f38"/>
+      <path d="M57 51q6-6 12-1" fill="none" stroke="#fffdf7" stroke-width="3"/>
+      <path d="M98 40h9"/>
+      <path d="M104 5L104 50L118 42L132 50L132 5Z" fill="#e9bc4b"/>
+    </g>
+    <path d="M869 231l5-12M892 242l12-6M887 214l8-9" stroke="#263f38" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <g id="layer-tagline" data-name="11 · Bookmark and restore camera views">
+    <text x="98" y="428" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="600" fill="#263f38">
+      <tspan x="98" dy="0">Bookmark and restore Perspective and USD</tspan>
+      <tspan x="98" dy="42">camera views for quick access</tspan>
+    </text>
+    <path d="M98 485Q264 492 419 484" stroke="#e9bc4b" stroke-width="5" stroke-linecap="round" fill="none"/>
+  </g>
+  <g id="layer-bookmark-accent" data-name="12 · Small bookmark accent">
+    <path d="M653 507C704 535 765 537 821 511" fill="none" stroke="#62796b" stroke-width="1.7" stroke-dasharray="3 7" stroke-linecap="round" opacity="0.6"/>
+    <g transform="rotate(11 858 498)" stroke="#263f38" stroke-width="2.5" stroke-linejoin="round">
+      <path d="M841 472L878 472L878 530L860 519L841 530Z" fill="#b9d9cd"/>
+      <path d="M850 481h19M850 487h12" stroke-width="1.3" opacity="0.55"/>
+    </g>
+  </g>
+  <g id="layer-panel-shadow" data-name="13 · Screenshot paper shadow">
+    <path d="M1033 42L1556 49L1551 621L1023 618Z" fill="#263f38" opacity="0.23"/>
+  </g>
+  <g id="layer-panel-paper" data-name="14 · Screenshot paper frame">
+    <path d="M1021 30L1544 37L1539 609L1011 606Z" fill="#fffdf6" stroke="#e0d4bb" stroke-width="1.4"/>
+    <path d="M1021 30L1544 37L1539 609L1011 606Z" fill="url(#paper-fibers)"/>
+  </g>
+  <g id="layer-screenshot" data-name="15 · Actual extension screenshot — unaltered">
+    <image x="1042" y="61" width="472" height="520" href="screenshots/camera-bookmarks-panel.png"/>
+  </g>
+  <g id="layer-tape" data-name="16 · Yellow paper tape">
+    <g transform="translate(0 -7) rotate(-7 1131 38)">
+      <path d="M1063 17L1070 20L1077 17L1084 20L1091 17L1098 20L1105 17L1112 20L1119 17L1126 20L1133 17L1140 20L1147 17L1154 20L1161 17L1168 20L1175 17L1182 20L1189 17L1196 20L1199 53L1064 54Z" fill="#e8bd55" opacity="0.88"/>
+      <path d="M1070 26L1192 25M1071 42L1193 41" stroke="#fff5cd" stroke-width="1" opacity="0.4"/>
+    </g>
+    <g transform="translate(0 12) rotate(8 1450 602)">
+      <path d="M1391 589L1398 586L1405 589L1412 586L1419 589L1426 586L1433 589L1440 586L1447 589L1454 586L1461 589L1468 586L1475 589L1482 586L1489 589L1496 586L1506 590L1504 618L1390 618Z" fill="#e8bd55" opacity="0.82"/>
+    </g>
+  </g>
+  <g id="layer-arrow" data-name="17 · Sketched arrow">
+    <path d="M921 411C965 437 1000 424 1018 400M1004 401L1019 398L1018 414" fill="none" stroke="#263f38" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M922 418C953 435 979 431 997 422" fill="none" stroke="#263f38" stroke-width="1.2" stroke-linecap="round" opacity="0.55"/>
+  </g>
 </svg>

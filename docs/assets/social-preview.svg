@@ -1,18 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="title desc">
   <title id="title">Camera Bookmarks for Isaac Sim</title>
-  <desc id="desc">A simple title and a real screenshot of the Camera Bookmarks extension. Save and restore useful viewport views in Isaac Sim.</desc>
-  <rect width="1280" height="640" fill="#f3f3ef"/>
-  <g font-family="Segoe UI, Arial, sans-serif">
-    <text x="64" y="100" fill="#64645f" font-size="20">Isaac Sim extension</text>
-    <text x="60" y="229" fill="#242522" font-size="68" font-weight="600" letter-spacing="-2">Camera</text>
-    <text x="60" y="309" fill="#242522" font-size="68" font-weight="600" letter-spacing="-2">Bookmarks</text>
-    <text x="64" y="379" fill="#52534e" font-size="24">Save and restore your viewport views.</text>
-    <text x="64" y="452" fill="#676862" font-size="18">Perspective and USD cameras.</text>
-    <text x="64" y="481" fill="#676862" font-size="18">Your bookmarks, across sessions.</text>
-    <path d="M64 537H600" stroke="#d2d3cc"/>
-    <text x="64" y="574" fill="#6a6b65" font-size="16">Steward Melvin Tang</text>
-    <text x="600" y="574" text-anchor="end" fill="#6a6b65" font-size="16">Apache-2.0</text>
-    <text x="964" y="604" text-anchor="middle" fill="#73746e" font-size="13">Actual extension panel · Isaac Sim 5.1</text>
-  </g>
-  <image x="728" y="70" width="472" height="520" href="screenshots/camera-bookmarks-panel.png"/>
+  <desc id="desc">The approved paper-collage banner, fitted without cropping for a social preview.</desc>
+  <rect width="1280" height="640" fill="#eee5cf"/>
+  <image href="banner.png" x="0" y="64" width="1280" height="512"/>
 </svg>
