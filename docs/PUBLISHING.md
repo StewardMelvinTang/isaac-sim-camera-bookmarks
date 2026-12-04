@@ -43,12 +43,14 @@ git clone https://github.com/StewardMelvinTang/isaac-sim-camera-bookmarks.git
 | [social-preview.png](assets/social-preview.png) | GitHub social preview, 1280 x 640 |
 | [icon.png](../exts/steward.isaac.camera_bookmarks/data/icon.png) | Extension Manager icon, 256 x 256 |
 | [preview.png](../exts/steward.isaac.camera_bookmarks/data/preview.png) | Extension Manager preview, 1280 x 512 |
-| [camera-bookmarks-panel.png](assets/screenshots/camera-bookmarks-panel.png) | Real extension panel captured in Isaac Sim 5.1 |
+| [camera-bookmarks-gallery.png](assets/screenshots/camera-bookmarks-gallery.png) | Original hospital gallery screenshot, 573 x 656 |
+| [camera-bookmarks-banner.png](assets/screenshots/camera-bookmarks-banner.png) | Uncropped banner inset, resized to 454 x 520 |
 
 The banner and social image use an actual screenshot of Camera Bookmarks
-running in Isaac Sim 5.1. The screenshot is cropped to the extension window;
-its controls, text, and bookmark rows have not been redrawn or generated.
-Editable SVG layouts reference the original PNG under `assets/screenshots/`.
+running in Isaac Sim 5.1. The supplied capture shows the full extension panel;
+its controls, text, and bookmark cards have not been redrawn or generated.
+The README uses the original PNG; the banner's editable SVG references a
+proportionally resized copy under `assets/screenshots/`, without cropping.
 The paper lettering, tape, texture, and doodles are constructed in SVG. The
 blurred warehouse background was AI-generated; the application screenshot was
 not generated or redrawn. The original extension icon and layout artwork are
@@ -71,8 +73,8 @@ not required by the extension at runtime.
 ### Editing in Photopea or Photoshop
 
 Open `docs/assets/banner.psd`. It contains 17 named pixel layers, including the
-unaltered extension screenshot, paper, texture overlay, lettering, tape, and
-background. The document is 1600 x 640 pixels. The stylized lettering is
+proportionally scaled extension screenshot, paper, texture overlay, lettering,
+tape, and background. The document is 1600 x 640 pixels. The stylized lettering is
 rasterized in the PSD to preserve its exact appearance; editable text remains
 in `docs/assets/banner.svg` and `banner-standalone.svg`.
 

@@ -7,6 +7,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { bannerScreenshot, prepareBannerScreenshot } from './artwork_screenshot.mjs';
 
 const require = createRequire(import.meta.url);
 const sharp = require(process.env.SHARP_MODULE || 'sharp');
@@ -24,6 +25,7 @@ const stem = process.argv[2] || 'banner';
 if (!['banner', 'banner-paper', 'banner-paper-v2', 'banner-simple'].includes(stem)) {
   throw new Error('Expected banner, banner-paper, banner-paper-v2, or banner-simple as the artwork name.');
 }
+if (stem === 'banner') await prepareBannerScreenshot(root, sharp);
 let source = await fs.readFile(path.join(assets, `${stem}.svg`), 'utf8');
 for (const sourcePath of new Set([...source.matchAll(/<image\b[^>]*\bhref="([^"]+)"/g)].map(match => match[1]))) {
   const bytes = await fs.readFile(path.resolve(assets, sourcePath));
@@ -78,10 +80,16 @@ if (verified.width !== width || verified.height !== height || verified.children.
 if (!Buffer.from(verified.imageData.data).equals(Buffer.from(psd.imageData.data))) {
   throw new Error('PSD composite does not match the rendered PNG.');
 }
-const sourceScreenshot = await pixelData(path.join(assets, 'screenshots/camera-bookmarks-panel.png'));
-const renderedScreenshot = await pixelData(await sharp(png).extract({ left: 1042, top: 61, width: 472, height: 520 }).png().toBuffer());
+const screenshot = stem === 'banner' ? bannerScreenshot : {
+  inset: 'docs/assets/screenshots/camera-bookmarks-panel.png',
+  left: 1042, top: 61, width: 472, height: 520,
+};
+const sourceScreenshot = await pixelData(path.join(root, screenshot.inset));
+const { left, top, width: screenshotWidth, height: screenshotHeight } = screenshot;
+const renderedScreenshot = await pixelData(await sharp(png)
+  .extract({ left, top, width: screenshotWidth, height: screenshotHeight }).png().toBuffer());
 if (!Buffer.from(sourceScreenshot.data).equals(Buffer.from(renderedScreenshot.data))) {
   throw new Error('The real extension screenshot was altered or obscured.');
 }
 console.log(`Rendered ${stem}.png, embedded standalone SVG, and ${groups.length}-layer ${stem}.psd.`);
-console.log('Verified PSD composite, layer round-trip, and pixel-for-pixel screenshot preservation.');
+console.log('Verified PSD composite, layer round-trip, and unobscured screenshot inset pixels.');

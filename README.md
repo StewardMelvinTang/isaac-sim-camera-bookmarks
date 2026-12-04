@@ -96,12 +96,12 @@ Close the panel whenever you need the space. Reopen it through
 ## Extension panel
 
 <p align="center">
-  <img src="docs/assets/screenshots/camera-bookmarks-gallery.png" alt="Camera Bookmarks 0.2.4 running in Isaac Sim 5.1: spaced thumbnail cards, scene filtering, an icon-only layout switcher, and Animate controls." width="520">
+  <img src="docs/assets/screenshots/camera-bookmarks-gallery.png" alt="Camera Bookmarks in Isaac Sim 5.1: hospital scene bookmarks for Main Hall, Registration Area, Hallway 1, and Room 1, with the gallery switcher and Animate controls." width="573">
 </p>
 
-The v0.2.4 gallery captured in Isaac Sim 5.1 using a small test scene. Secondary
-actions live in each card's menu. The banner artwork uses the earlier v0.1.0
-panel screenshot; neither interface screenshot has been redrawn or generated.
+Four saved views of a hospital scene in Isaac Sim 5.1. Click a preview to return
+to that view; secondary actions live in each card's menu. The same real panel
+capture appears in the banner, scaled to fit without cropping or redrawing.
 
 Prefer rows? See the [List view screenshot](docs/assets/screenshots/camera-bookmarks-list.png).
 

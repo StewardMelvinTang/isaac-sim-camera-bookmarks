@@ -21,9 +21,11 @@ with the built-in image tool. It is an Isaac Sim-inspired illustration, not
 an actual simulator screenshot. The [generation prompt](warehouse-background-prompt.md)
 is recorded separately. No new AI imagery was used to build the paper layout.
 
-The [extension screenshot](screenshots/camera-bookmarks-panel.png) was captured
-in Isaac Sim 5.1. Its contents have not been redrawn. In the main banner it is
-preserved pixel-for-pixel at its native 472 × 520 resolution.
+The [extension screenshot](screenshots/camera-bookmarks-gallery.png) is the
+573 × 656 hospital gallery capture supplied by Steward. The README uses the
+original file unchanged. A separate [banner inset](screenshots/camera-bookmarks-banner.png)
+is proportionally resized to 454 × 520, with no cropping, redrawing, or generated
+interface content. It is also the screenshot layer in the PSD.
 
 ## Third-party Isaac Sim icon
 
@@ -50,5 +52,7 @@ node tools/render_artwork.mjs
 
 The first command after installation rebuilds the banner PNG, layered PSD,
 and portable SVG. The next exports the Extension Manager and social previews.
-Export verifies the PSD round-trip and screenshot pixel preservation. These
-dependencies are not needed to install or run the extension.
+Both renderers rebuild the inset from the original capture. PSD export verifies
+the layer round-trip and checks that the inset appears unobscured and
+pixel-for-pixel in the banner. These dependencies are not needed to install or
+run the extension.

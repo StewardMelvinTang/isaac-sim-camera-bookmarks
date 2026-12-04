@@ -91,8 +91,8 @@
     <path d="M1021 30L1544 37L1539 609L1011 606Z" fill="#fffdf6" stroke="#e0d4bb" stroke-width="1.4"/>
     <path d="M1021 30L1544 37L1539 609L1011 606Z" fill="url(#paper-fibers)"/>
   </g>
-  <g id="layer-screenshot" data-name="15 · Actual extension screenshot — unaltered">
-    <image x="1042" y="61" width="472" height="520" href="screenshots/camera-bookmarks-panel.png"/>
+  <g id="layer-screenshot" data-name="15 · Actual extension screenshot — scaled, uncropped">
+    <image x="1051" y="61" width="454" height="520" href="screenshots/camera-bookmarks-banner.png"/>
   </g>
   <g id="layer-tape" data-name="16 · Yellow paper tape">
     <g transform="translate(0 -7) rotate(-7 1131 38)">

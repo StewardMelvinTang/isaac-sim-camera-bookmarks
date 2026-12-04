@@ -6,6 +6,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { prepareBannerScreenshot } from './artwork_screenshot.mjs';
 
 const require = createRequire(import.meta.url);
 const sharp = require(process.env.SHARP_MODULE || 'sharp');
@@ -23,6 +24,7 @@ async function inlineScreenshots(svgPath) {
   return Buffer.from(svg);
 }
 
+await prepareBannerScreenshot(root, sharp);
 const banner = await inlineScreenshots(path.join(root, 'docs/assets/banner.svg'));
 // The social layout embeds the current banner PNG, so render it first.
 await sharp(banner).png().toFile(path.join(root, 'docs/assets/banner.png'));

@@ -55,6 +55,8 @@ def validate() -> str:
         (ROOT / "docs" / "assets" / "banner.png", (1600, 640)),
         (ROOT / "docs" / "assets" / "social-preview.png", (1280, 640)),
         (ROOT / "docs" / "assets" / "screenshots" / "camera-bookmarks-panel.png", (472, 520)),
+        (ROOT / "docs" / "assets" / "screenshots" / "camera-bookmarks-gallery.png", (573, 656)),
+        (ROOT / "docs" / "assets" / "screenshots" / "camera-bookmarks-banner.png", (454, 520)),
     ):
         require(png_dimensions(path) == expected, f"Unexpected image dimensions: {path}")
     social_preview = ROOT / "docs" / "assets" / "social-preview.png"
