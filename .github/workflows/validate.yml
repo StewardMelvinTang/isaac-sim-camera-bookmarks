@@ -23,5 +23,7 @@ jobs:
           python-version: '3.11'
       - name: Validate syntax, metadata, assets, and documentation
         run: python tools/validate_package.py
+      - name: Test bookmark libraries and camera interpolation
+        run: python -m unittest discover -s tests -v
       - name: Build source ZIP
         run: python tools/build_release.py

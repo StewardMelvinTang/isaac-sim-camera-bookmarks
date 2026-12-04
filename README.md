@@ -8,7 +8,7 @@ Save the viewpoints you use most and return to them in one click, even after
 restarting Isaac Sim.
 
 [![Isaac Sim 5.1](https://img.shields.io/badge/Isaac_Sim-5.1-76b900?style=flat-square)](#compatibility)
-[![Package version 0.1.0](https://img.shields.io/badge/version-0.1.0-197d78?style=flat-square)](exts/steward.isaac.camera_bookmarks/docs/CHANGELOG.md)
+[![Package version 0.2.4](https://img.shields.io/badge/version-0.2.4-197d78?style=flat-square)](exts/steward.isaac.camera_bookmarks/docs/CHANGELOG.md)
 [![Apache-2.0 license](https://img.shields.io/badge/license-Apache--2.0-35536d?style=flat-square)](LICENSE)
 
 [Install](#install) · [First bookmark](#your-first-bookmark) ·
@@ -28,9 +28,12 @@ switch between them while you work.
 
 ## Features
 
-- **One-click restore** for named viewport perspectives.
+- **Thumbnail gallery** with responsive columns and a compact list alternative.
+- **Smooth camera flights** with adjustable duration, instant restore, and interruption.
+- **Scene-aware libraries** with Global favorites and portable JSON import/export.
+- **One-click restore** by selecting a preview.
 - **Perspective and USD Cameras** supported.
-- **Save, update, rename, and delete** from a dockable panel.
+- **Save, update, rename, refresh previews, and delete** from a dockable panel.
 - **Persistent bookmarks** stored in your local Kit settings.
 - **Orbit target capture** alongside the camera position.
 - **Perspective fallback** when a bookmarked Camera prim is missing.
@@ -83,9 +86,9 @@ available in the same Kit settings profile.
 
 1. **Frame your view.** Open a scene and position the active viewport camera.
 2. **Save it.** Enter a name such as `Warehouse overview` and select
-   **Save Current View**.
-3. **Return to it.** Move somewhere else, then select **Restore** beside the
-   saved bookmark.
+   **Save view**. A thumbnail is captured automatically.
+3. **Return to it.** Move somewhere else, then click its thumbnail, or select
+   **Restore** in List view. Turn **Animate** off for an instant restore.
 
 Close the panel whenever you need the space. Reopen it through
 **Window > Camera Bookmarks**.
@@ -93,11 +96,14 @@ Close the panel whenever you need the space. Reopen it through
 ## Extension panel
 
 <p align="center">
-  <img src="docs/assets/screenshots/camera-bookmarks-panel.png" alt="Camera Bookmarks running in Isaac Sim 5.1, with three saved views and Restore, Update, Rename, and Delete controls." width="472">
+  <img src="docs/assets/screenshots/camera-bookmarks-gallery.png" alt="Camera Bookmarks 0.2.4 running in Isaac Sim 5.1: spaced thumbnail cards, scene filtering, an icon-only layout switcher, and Animate controls." width="520">
 </p>
 
-The actual extension panel, captured in Isaac Sim 5.1. The banner uses the same
-screenshot; the controls have not been redrawn or generated.
+The v0.2.4 gallery captured in Isaac Sim 5.1 using a small test scene. Secondary
+actions live in each card's menu. The banner artwork uses the earlier v0.1.0
+panel screenshot; neither interface screenshot has been redrawn or generated.
+
+Prefer rows? See the [List view screenshot](docs/assets/screenshots/camera-bookmarks-list.png).
 
 The banner's paper lettering and decorative elements are built in SVG; its
 blurred warehouse background is AI-generated. The screenshot itself is real.
@@ -108,15 +114,45 @@ PSD, editable SVG, and Isaac Sim icon provenance.
 
 | Control | What it does |
 | --- | --- |
-| **Save Current View** | Creates a bookmark from the active viewport. A name is generated if the Name field is empty. |
-| **Restore** | Activates the saved camera, when present, and restores its position and target. |
-| **Update** | Replaces that bookmark's view with the current view, keeping its name. |
-| **Rename** | Uses the text in the top **Name** field as the new name for that row. |
-| **Delete** | Removes that bookmark. |
+| **Save view** | Saves the active camera and a static thumbnail. An empty Name field generates a name. |
+| **Grid / list icons** | Switches between preview cards and compact rows in a shared segmented control. Hover for labels. |
+| **This scene / Global / All scenes** | Filters the library. This scene also includes Global favorites. |
+| **Thumbnail / title / Restore** | Restores the view; Animate controls whether the movement is animated. |
+| **Animate / duration / Stop** | Enables an eased transition of 0.2–5 seconds, or stops at the current position. Manual camera navigation also stops a transition. |
+| **... > Update from current view** | Replaces that bookmark's pose and thumbnail, keeping its name and collection. |
+| **... > Refresh thumbnail** | Visits the saved view and captures a new preview without replacing its pose. |
+| **... > Rename / Delete** | Opens a rename field or confirms deletion. |
+| **... > Make global / Move to this scene** | Changes the bookmark's collection. |
+| **... > Open this level** | In All scenes, opens the saved USD scene using Isaac Sim's normal unsaved-changes prompt. Unavailable for Global or unsaved scenes. |
+| **Import / Export** | Shares the displayed collection as JSON with embedded thumbnail PNGs. |
 
-Bookmarks capture the **name, camera prim path, world position, and look-at/orbit
-target**. They do not capture lens settings such as focal length or aperture,
-or an independent camera roll angle.
+Bookmarks capture the **name, camera prim path, world position, orientation
+(including roll), and look-at/orbit target**, plus scene metadata and a cached
+preview. Lens settings such as focal length and aperture are not captured.
+
+### Sharing and scene behavior
+
+New views belong to the current scene unless Global is selected. Existing
+v0.1.0 bookmarks migrate to Global and remain available. Unsaved scenes have a
+temporary identity; save the scene before closing it to keep its scene views
+discoverable on reopening. Saving an anonymous scene assigns those views to
+its new filename.
+
+Export includes the current filtered collection and embedded previews. Import
+offers This scene, Global, or Original scenes, and always adds copies rather
+than overwriting existing views. Duplicate names receive a numeric suffix.
+Moving or importing to a different scene does not automatically convert units
+or up-axis conventions; mismatches are rejected. Restoring an All scenes view
+from a different scene asks for confirmation without changing scenes. Use
+**Open this level** in its menu to open that scene, then select the view.
+
+The button icons are bundled from [Lucide](https://lucide.dev/); their
+[license notices](exts/steward.isaac.camera_bookmarks/data/icons/LICENSE.txt)
+are included. No runtime downloads are required.
+
+The JSON limit is 32 MB. Import never reads external thumbnail paths. Previews
+are cached 384 × 216 snapshots rather than live camera feeds. Fast camera
+navigation during a capture can leave a placeholder; use Refresh thumbnail.
 
 ## Compatibility
 
@@ -143,9 +179,12 @@ They are stored in persistent Kit settings:
 /persistent/exts/steward.isaac.camera_bookmarks/bookmarks_json
 ```
 
-They belong to your local settings profile, are shared across its scenes, and
-are not embedded in a USD file. They are not included when you share this
-repository. The current limits are 100 bookmarks and 80 characters per name.
+They belong to your local settings profile and are organized by scene or
+Global scope, not embedded in a USD file. Thumbnail PNGs live in the app data
+directory under `steward.isaac.camera_bookmarks/thumbnails`. Use Export to
+share both views and previews. The limits remain 100 bookmarks and 80
+characters per name. The original settings document is backed up at the same
+key with `_backup` appended before the first migration.
 
 </details>
 
@@ -190,6 +229,7 @@ workflow. From the repository root, run the dependency-free package check:
 
 ```powershell
 python tools/validate_package.py
+python -m unittest discover -s tests -v
 ```
 
 Build an installable source ZIP with:

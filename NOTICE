@@ -8,3 +8,8 @@ distribution to identify compatibility. The icon and NVIDIA/Isaac Sim
 trademarks are third-party material, not original artwork licensed by
 this project under Apache-2.0. No NVIDIA endorsement is implied.
 See docs/assets/ARTWORK.md for source and attribution details.
+
+Button icons in the extension's data/icons folder are from Lucide,
+licensed under ISC, with Feather-derived icons under MIT. Their upstream
+notices are included in data/icons/LICENSE.txt. SVG stroke colors were
+adapted to the dark UI. These icons retain their upstream licenses.

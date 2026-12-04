@@ -1,32 +1,56 @@
 # Camera Bookmarks
 
-Save and restore useful viewport views.
+Save camera views, browse their thumbnails, and fly back to them.
 
-Camera Bookmarks saves useful viewport perspectives so you can return to a
-scene overview, robot close-up, or picking area with one click. It targets
-Isaac Sim 5.1 / Kit 107 and works with Perspective and USD Camera prims.
+## Quick start
 
-## Workflow
+1. Frame the active viewport and select **Save view**. A name is optional.
+2. Click a thumbnail to restore it. Disable **Animate** for an instant jump.
+3. Use **...** on a card for Update, Refresh thumbnail, Rename, Delete, or scope.
 
-1. Position the active viewport camera.
-2. Enter an optional bookmark name.
-3. Click **Save Current View**.
-4. Click **Restore** beside any saved bookmark to return to it.
+The dockable panel is under **Window > Camera Bookmarks**. Gallery columns
+adapt to its width; List offers a compact alternative. The bottom duration
+control sets flights to 0.2–5 seconds. Stop, manual navigation, camera changes,
+and scene changes cancel the flight at its current position.
 
-Each row also provides **Update**, **Rename**, and **Delete** actions. Bookmarks
-are persisted in Kit settings and remain available after restarting Isaac Sim.
+Click either a preview or its title to restore the view. Cards have separate
+actions menus; List rows use the same control order. Hover over a title to
+see its camera and scene paths in a readable tooltip. In narrow panels the
+toolbar uses icons, with the labels available on hover. The grid/list icons
+form a single segmented switcher; its highlighted segment is the active layout.
 
-The extension captures both the camera eye position and its center of interest.
-This preserves the orbit target and avoids a jump during the next camera orbit.
+## Collections and sharing
 
-## Bookmark behavior
+This scene includes that scene's views and Global favorites. Global works
+across scenes; All scenes shows the whole library. New views save to the
+current scene unless Global is selected. Legacy bookmarks migrate to Global
+and the previous settings document is backed up before migration.
 
-- Save up to 100 bookmarks, with names up to 80 characters.
-- Bookmarks are stored in your local Kit settings profile and shared across its
-  scenes; they are not saved inside a USD stage.
-- If a saved Camera prim is missing, Restore uses Perspective instead.
-- Restoring a USD Camera authors its transform in the open stage.
-- Bookmarks capture position and target, not lens settings or independent roll.
+In All scenes, a saved scene's context menu offers **Open this level**. It
+uses Isaac Sim's standard unsaved-changes prompt before opening the USD file.
+Global and unsaved-scene views have no saved level to open. Opening a level
+and restoring its camera view are separate actions.
 
-Reopen the panel through **Window > Camera Bookmarks**. To rename a bookmark,
-enter the new name in the top Name field, then select Rename on that row.
+Export shares the visible collection as JSON with embedded previews. Import
+adds copies to This scene, Global, or Original scenes and numbers duplicate
+names. It never overwrites saved views or follows external image paths.
+Different stage units or up-axis conventions are not automatically converted.
+
+Save an unsaved scene before closing it to retain a stable scene identity.
+The library stays in persistent local Kit settings; previews stay in the
+application data folder. Neither is embedded in USD. Use JSON to share them.
+
+## Capture and restore
+
+Save and Update capture a static 384 × 216 preview of the rendered viewport.
+Refresh thumbnail visits the saved view without replacing its stored pose.
+A capture interrupted by navigation may leave a placeholder instead of a
+misleading image. No extra live viewports are created for the gallery.
+
+Bookmarks preserve world position, orientation (including roll), and orbit
+target. Lens settings are not captured. Restoring a USD Camera edits its
+transform in the stage; Perspective is used if that Camera prim is missing.
+Camera flights do not perform collision avoidance and may pass through geometry.
+
+Target: Isaac Sim 5.1 / Kit 107. Limits: 100 bookmarks, 80-character names,
+32 MB import/export files. No separate runtime pip installation is needed.

@@ -16,7 +16,7 @@ def build() -> Path:
     destination = distribution / f"camera-bookmarks-{version}.zip"
     archive_root = f"camera-bookmarks-{version}"
     files = [ROOT / name for name in ("README.md", "LICENSE", "NOTICE", "CONTRIBUTING.md")]
-    for folder in ("exts", "docs", "tools"):
+    for folder in ("exts", "docs", "tools", "tests"):
         files.extend(
             path for path in ROOT.joinpath(folder).rglob("*")
             if path.is_file() and "__pycache__" not in path.parts and path.suffix != ".pyc"

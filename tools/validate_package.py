@@ -60,7 +60,11 @@ def validate() -> str:
     social_preview = ROOT / "docs" / "assets" / "social-preview.png"
     require(social_preview.stat().st_size < 1_000_000, "Social preview must be under 1 MB")
 
-    for svg in [*EXTENSION.joinpath("data").glob("*.svg"), *ROOT.joinpath("docs", "assets").glob("*.svg")]:
+    icons = EXTENSION / "data" / "icons"
+    require((icons / "LICENSE.txt").is_file(), "Missing third-party icon license")
+    for name in ("layout-grid", "list", "import", "upload", "bookmark-plus", "ellipsis"):
+        require((icons / f"{name}.svg").is_file(), f"Missing button icon: {name}")
+    for svg in [*EXTENSION.joinpath("data").rglob("*.svg"), *ROOT.joinpath("docs", "assets").glob("*.svg")]:
         tree = ET.parse(svg).getroot()
         require(tree.tag.endswith("svg"), f"Invalid SVG: {svg}")
         for image in tree.iter("{http://www.w3.org/2000/svg}image"):

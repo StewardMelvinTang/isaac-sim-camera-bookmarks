@@ -21,6 +21,7 @@ Run the package check from the repository root using Python 3.11 or newer:
 
 ```powershell
 python tools/validate_package.py
+python -m unittest discover -s tests -v
 ```
 
 For interactive validation in Isaac Sim 5.1:
@@ -33,6 +34,21 @@ For interactive validation in Isaac Sim 5.1:
 - Remove a bookmarked Camera prim and confirm restore falls back to Perspective.
 - Restart Isaac Sim and confirm saved bookmarks persist.
 - Disable the extension and confirm its panel and menu entry are removed.
+- Save and Update a view; confirm its thumbnail matches the saved camera.
+- Toggle Gallery/List and resize the panel through one, two, and three columns.
+- In a docked tab, click Save and confirm Delete; verify rendered cards and the count agree, without native container errors.
+- Refresh a thumbnail after changing the scene, without overwriting its pose.
+- Animate transitions while paused; interrupt with manual navigation, another restore, and Stop.
+- Open another stage and verify This scene, Global, and All scenes filtering.
+- Export/import a JSON file with previews; confirm duplicates become copies.
+- Confirm a different up axis or stage scale is not silently reinterpreted.
+
+An isolated integration test uses a temporary stage and thumbnail cache in a
+separate process. It does not modify the scene in an already running app:
+
+```powershell
+<isaac-sim-install>/python.bat tools/smoke_test_isaac.py --visible
+```
 
 The package check verifies syntax, extension metadata, image assets, and local
 documentation links. GitHub Actions runs the same check and builds the source

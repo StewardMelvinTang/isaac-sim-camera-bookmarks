@@ -1,8 +1,8 @@
 [package]
-version = "0.1.0"
+version = "0.2.4"
 category = "Isaac Sim"
 title = "Camera Bookmarks"
-description = "Save named viewport perspectives and restore them in one click. Manage views from Perspective or USD Cameras, with bookmarks that persist across Isaac Sim sessions."
+description = "Browse camera bookmarks in a thumbnail gallery, animate transitions between views, and share scene-aware libraries with portable previews. Supports Perspective and USD Cameras."
 authors = ["Steward Melvin Tang"]
 license = "Apache-2.0"
 repository = "https://github.com/StewardMelvinTang/isaac-sim-camera-bookmarks"
@@ -13,8 +13,13 @@ icon = "data/icon.png"
 preview_image = "data/preview.png"
 
 [dependencies]
+"omni.kit.commands" = {}
 "omni.kit.menu.utils" = {}
 "omni.kit.viewport.utility" = {}
+"omni.kit.renderer.capture" = {}
+"omni.kit.window.filepicker" = {}
+"omni.kit.window.file" = {}
+"omni.kit.pip_archive" = {}
 "omni.ui" = {}
 "omni.usd" = {}
 

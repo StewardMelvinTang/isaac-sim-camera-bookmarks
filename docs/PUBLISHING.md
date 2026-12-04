@@ -95,7 +95,8 @@ To set the social image, open **Settings > General > Social preview**, choose
 
 ## Before the first release
 
-- Run `python tools/validate_package.py` and `python tools/build_release.py`.
+- Run `python tools/validate_package.py`, `python -m unittest discover -s tests -v`,
+  and `python tools/build_release.py`.
 - Check the extension in Isaac Sim 5.1 using the workflow in
   [CONTRIBUTING.md](../CONTRIBUTING.md).
 - The README includes a real panel screenshot. Add a short recording of the
@@ -118,20 +119,25 @@ Capture the real panel and viewport. If the video shows cross-session
 persistence, record an actual Isaac Sim restart rather than implying it from
 an uninterrupted take.
 
-## Draft release notes for 0.1.0
+## Draft release notes for 0.2.4
 
 Camera Bookmarks is a small workflow extension for saving and restoring useful
 Isaac Sim viewpoints.
 
 - Save named views from Perspective or USD Camera prims.
-- Restore camera position and orbit target with one click.
-- Update, rename, and delete bookmarks from a dockable panel.
+- Browse thumbnail cards or compact rows in a responsive dockable panel.
+- Switch layouts with a compact icon-only segmented control.
+- Animate transitions between views or restore instantly; manual navigation cancels animations.
+- Preserve camera position, orientation, and orbit target.
+- Organize scene views and Global favorites; import/export JSON with embedded previews.
+- Open a bookmark's saved scene from All scenes using Isaac Sim's unsaved-changes prompt.
+- Update, refresh previews, rename, and delete through compact action menus.
 - Keep bookmarks across Isaac Sim sessions using local Kit settings.
 - Fall back to Perspective when a saved Camera prim is missing.
 
 Target: Isaac Sim 5.1 / Kit 107. Install by extracting the source archive and
 adding its `exts` directory to Extension Search Paths. See the README for details.
 
-After validation, tag the intended commit as `v0.1.0`, create the GitHub release,
-and attach `dist/camera-bookmarks-0.1.0.zip`. Building a ZIP locally does not
+After validation, tag the intended commit as `v0.2.4`, create the GitHub release,
+and attach `dist/camera-bookmarks-0.2.4.zip`. Building a ZIP locally does not
 publish a release or create a tag.
